@@ -3,9 +3,9 @@ Motion is an open project from [[Netmail|http://netmail.com]] which presents a n
 Goals:
 - Accept mail from authenticated sources (augment, not replace SMTP)
 - Act as (or replace) submission port
-- Scanning for conditions on messages
--- Condition services: match message data with criteria
--- Action services: policy engine, delivery, anything (outside scope)
++ Scanning for conditions on messages
+  - Condition services: match message data with criteria
+  - Action services: policy engine, delivery, anything (outside scope)
 - Reference implementation in NodeJS: condition services, forward to SMTP
 
 This wiki currently serves as a testing grounds for ideas, plans, examples and possibilities.  As tools develop and details gel, it will serve as additional documentation and conceptual background for the project.
