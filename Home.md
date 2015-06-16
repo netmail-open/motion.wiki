@@ -1,4 +1,4 @@
-Motion is an open project from Netmail http://netmail.com which presents a new, modern means of interacting with an email queue.
+Motion is an open project from [[Netmail|http://netmail.com]] which presents a new, modern means of interacting with an email queue.
 
 This wiki currently serves as a testing grounds for ideas, plans, examples and possibilities.  As tools develop and details gel, it will serve as additional documentation and conceptual background for the project.
 
