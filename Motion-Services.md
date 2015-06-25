@@ -1,3 +1,5 @@
+A motion service is meant to either teach the consumer something new about a message, or do something to a message. For example, a virus scanner service may be used to learn if the message contains a virus or not. A quarantine service may store the message in a quarantine (and ask the consumer to delete it).
+
 A motion service is defined by a manifest file that describes the service, including it's supported endpoints and the rights that it requires. This manifest must be accessible via HTTP for any software wishing to consume the service.
 
     {
