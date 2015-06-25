@@ -5,7 +5,7 @@ A motion service is defined by a manifest file that describes the service, inclu
     {
         "name": "Example Service",
         "description": "This service is used to determine if a message contains the word \"example\"",
-        "studies": [ "contains-example" ],
+        "examines": [ "contains-example" ],
         "requires": [ "header", "body" ],
         "modifies": [ ],
         "endpoint": "https://example.com/contains-example/check"
@@ -35,7 +35,7 @@ The service is invoked using an HTTP POST request with a JSON document describin
     S: Content-Type: application/json
     S:
     S: {
-    S:     "discoveries": {
+    S:     "conclusions": {
     S:         "contains-example": true
     S:     }
     S: }
