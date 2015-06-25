@@ -3,17 +3,17 @@ A motion service is meant to either teach the consumer something new about a mes
 A motion service is defined by a manifest file that describes the service, including it's supported endpoints and the rights that it requires. This manifest must be accessible via HTTP for any software wishing to consume the service.
 
     {
-        "name": "Example Service",
-        "description": "This service is used to determine if a message contains the word \"example\"",
-        "examines": [ "contains-example" ],
-        "requires": [ "header", "body" ],
+        "name": "Identify Language",
+        "description": "Identify the languages used in the message body",
+        "examines": [ "languages" ],
+        "requires": [ "body" ],
         "modifies": [ ],
-        "endpoint": "https://example.com/contains-example/check"
+        "endpoint": "https://example.com/identify-language"
     }
 
 The service is invoked using an HTTP POST request with a JSON document describing the message as a payload. The response is a modified version of the JSON document.
 
-    C: POST /contains-example/check HTTP/1.1
+    C: POST /identify-language HTTP/1.1
     C: Content-Type: application/json
     C:
     C: {
@@ -36,7 +36,7 @@ The service is invoked using an HTTP POST request with a JSON document describin
     S:
     S: {
     S:     "conclusions": {
-    S:         "contains-example": true
+    S:         "languages": [ "en" ]
     S:     }
     S: }
 
