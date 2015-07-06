@@ -1,4 +1,5 @@
 Base message schema:
+
     {
         "$schema": "http://json-schema.org/draft-04/schema#",
         "type": "object",
@@ -7,6 +8,7 @@ Base message schema:
     }
 
 Email message schema:
+
     {
         "$schema": "http://json-schema.org/draft-04/schema#",
         "type": "object",
