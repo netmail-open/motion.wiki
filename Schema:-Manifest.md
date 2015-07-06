@@ -31,7 +31,7 @@
                 "type": "string",
                 "format": "uri",
                 "required": true,
-                "description": "URI of the service; message data is posted here"
+                "description": "URI of the service; message data is POSTed here"
             }
         }
     }
