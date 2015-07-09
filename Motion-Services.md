@@ -5,7 +5,6 @@ A motion service is defined by a manifest file that describes the service, inclu
     {
         "name": "Identify Language",
         "description": "Identify the languages used in the message body",
-        "examines": [ "languages" ],
         "requires": [ "body" ],
         "modifies": [ ],
         "endpoint": "https://example.com/identify-language"
