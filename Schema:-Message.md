@@ -4,7 +4,12 @@ Base message schema:
         "$schema": "http://json-schema.org/draft-04/schema#",
         "type": "object",
         "properties": {
-        }
+        },
+        "required": [
+            "to",
+            "from",
+            "body"
+        ]
     }
 
 "#/email/message" schema (Based on JMAP, see http://jmap.io/spec.html#messages):
