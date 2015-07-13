@@ -18,7 +18,7 @@ Note that this service has "configurable": true.  That means that if we then POS
     S:Location: /translate/options/a1e9
     S:
 
-![](http://penduin.net/media/translate.png)
+![Translation service configuration UI](http://penduin.net/media/translate.png)
 
 We may now POST the required fields from our message data to the service, and receive the translated versions.
 
