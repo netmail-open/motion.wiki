@@ -7,31 +7,45 @@ Base message schema:
         }
     }
 
-Email message schema:
+Email message schema, based on :
 
     {
         "$schema": "http://json-schema.org/draft-04/schema#",
         "type": "object",
         "properties": {
             "id": {
+                "type": "string"
             },
             "threadId": {
+                "type": "string"
             },
             "mailboxIds": {
+                "type": [ "string", "array" ],
+                "items": {
+                    "type": "string"
+                }
             },
             "inReplyToMessageId": {
+                "type": [ "string", "null" ]
             },
             "isUnread": {
+                "type": "boolean"
             },
             "isFlagged": {
+                "type": "boolean"
             },
             "isAnswered": {
+                "type": "boolean"
             },
             "isDraft": {
+                "type": "boolean"
             },
             "hasAttachment": {
+                "type": "boolean"
             },
             "rawUrl": {
+                "type": "string",
+                "format": "uri"
             },
             "headers": {
             },
