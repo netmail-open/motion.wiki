@@ -7,7 +7,7 @@ Base message schema:
         }
     }
 
-Email message schema, based on :
+Email message schema (Based on JMAP, see http://jmap.io/spec.html#messages):
 
     {
         "$schema": "http://json-schema.org/draft-04/schema#",
