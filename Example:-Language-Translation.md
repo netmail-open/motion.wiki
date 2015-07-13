@@ -11,7 +11,7 @@ The manifest for a language translation Motion service might look like so:
 
 Note that this service has "configurable": true.  That means that if we then POST a blank document to it, the service will create a new configuration instance, and serve up a human-interactive page with which may be used to select the desired configuration settings.
 
-![](http://penduin.net/media/translate.png)
+![](http://penduin.net/media/translate.png?a)
 
 The mechanisms used to store these settings within the service are not defined by Motion; we care only that we now have a path at which our settings may be changed and to which we will POST our messages to be processed.
 
