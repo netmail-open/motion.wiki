@@ -97,7 +97,7 @@ Base message schema:
             "preview": {
                 "type": "string"
             },
-            "textBody": {
+            "body": {
                 "type": [ "string", "null" ]
             },
             "htmlBody": {
