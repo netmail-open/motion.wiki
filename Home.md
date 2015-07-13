@@ -4,11 +4,9 @@ The goal of Motion is to describe a mechanism by which any source of messages, (
 
 Goals:
 + Built-in and external services
-  - Condition services: match message data with criteria
-  - Action services: policy engine, delivery, anything (outside scope)
-- Accept mail from authenticated sources (augment, not replace SMTP)
-- Act as (or replace) submission port
-- Reference implementation in NodeJS: condition services, forward to SMTP
+  - Discovery services: Provide detail and additional information about a message
+  - Action services: Perform an action on a message
+- Reference MTA and mailbox scanner implementation in NodeJS: condition services, forward to SMTP or write to mailbox.
 
 This wiki currently serves as a testing grounds for ideas, plans, examples and possibilities.  As tools develop and details gel, it will serve as additional documentation and conceptual background for the project.
 
