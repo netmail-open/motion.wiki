@@ -1,5 +1,6 @@
 The manifest for a language translation Motion service might look like so:
 
+```json
     {
         “name”: “translate”,
         “description”: “Translates a message from one language to another”,
@@ -8,6 +9,7 @@ The manifest for a language translation Motion service might look like so:
         “configurable”: true,
         “endpoint”: “https://translate.example.com/translate/”
     }
+'''
 
 Note that this service has "configurable": true.  That means that if we then POST a blank document to it, the service will create a new configuration instance, and serve up a human-interactive page with which may be used to select the desired configuration settings.
 
