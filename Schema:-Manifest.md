@@ -10,16 +10,23 @@
                 "type": "string",
                 "description": "Quick description of the service"
             },
-            "examines": {
+            "requests": {
                 "type": "array",
                 "description": "Message properties the service uses as input",
                 "items": {
                     "type": "string"
                 }
             },
+            "requires": {
+                "type": "array",
+                "description": "Message properties the service NEEDS as input",
+                "items": {
+                    "type": "string"
+                }
+            },
             "modifies": {
                 "type": "array",
-                "description": "Message properties the service may change",
+                "description": "Message properties the service may modify",
                 "items": {
                     "type": "string"
                 }
