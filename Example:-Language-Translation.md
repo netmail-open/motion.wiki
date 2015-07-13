@@ -1,3 +1,5 @@
+# Example: a language translation service
+
 The manifest for a language translation Motion service might look like so:
 
     {
@@ -47,3 +49,19 @@ We may now POST the required fields from our message data to the service, and re
     S:        “html”: “<html><body>I forg...
     S:    }
     S:}
+
+# Refinements
+
+An improvement over this initial design might be to create two services, a language identifier and a language translator.  The first would only determine the language used in the message.
+    C:POST /whatlanguage HTTP/1.1
+    C:Content-Type: application/json
+    C:
+    C:{
+    C:    “subject”: “Bonjour!”,
+    C:    “body”: {
+    C:        “text”: “j'oublie tout”,
+    C:        “html”: “<html><body>j'oub...
+    C:    }
+    C:}
+
+This way, an MTA (or archiver, or mail client, or anything) would then have the option to do 
