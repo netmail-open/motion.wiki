@@ -5,7 +5,8 @@ The manifest for a language translation Motion service might look like so:
     {
         “name”: “translate”,
         “description”: “Translates a message from one language to another”,
-        “requires”: [ “subject”, “body” ],
+        “requests”: [ “subject”, “body” ],
+        “requires”: [ ],
         “modifies”: [ “subject”, “body”, “language” ],
         “configurable”: true,
         “endpoint”: “https://translate.example.com/translate/”
