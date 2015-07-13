@@ -1,4 +1,4 @@
-Motion is an open project from [[Netmail|http://netmail.com]] which presents a new, modern means of interacting with an messages.
+Motion is an open project from [[Netmail|http://netmail.com]] which presents a new, modern means of interacting with messages.
 
 The goal of Motion is to describe a mechanism by which any source of messages, (ie an MTA, Archive system, chat server, email client, etc) can learn more about a message and can act on a message based on what was learned. This is achieved by use of motion services.
 
