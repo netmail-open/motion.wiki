@@ -26,11 +26,17 @@ document are to be interpreted as defined in RFC 4627 [RFC4627].
 
 ###3.  Overview
 
+Motion provides a mechanism of communication between a message source (a Motion
+Consumer) and services that can act on messages to provide additional
+information about a message or perform an action on a message.
+
+All communication is done via HTTP 1.1.
+
 ###4.  Manifest
 
 A Motion service is defined by a manifest that tells a consumer of the service
 how to talk to it, and what exactly the service provides. The manifest must
-follow the schema defined in [section 6.1](#6.1).
+follow the schema defined in [section 7.1](#7.1).
 
 ####4.1 Example Manifest
 
@@ -87,11 +93,54 @@ configured instance of a service.
 
 ###5.  Configuration
 
+A configured instance MUST be created before a Motion Service may be used to
+process messages. Each configured instance of a service represents a specific
+set of options that define the behavior of that service.
+
+A service SHOULD support the creation of any number of configured instances, and
+is responsible for storing the configuration that is associated with a
+particular configured instance.
+
+###5.1.  Creation of a configured instance
+
+Creating a configured instance is done by POSTing a document to the "endpoint"
+specified in the service's manifest. The document should match the schema
+defined in [section 7.2](#7.2). The document MUST include a list of fields that
+the consumer is willing to provide to the service for each message that it
+wishes to process.
+
+If the request is accepted the service SHOULD then send a 201 response and MUST
+include a "Location" header that specifies the URI that represents the newly
+created configured instance of that service.
+
+###5.2.  Creation of a configured instance example
+
+	C:POST /translate/ HTTP/1.1
+	C:Content-Type: application/json
+	C:
+	C:{
+	C:    "provides": [
+	C:        "body", "htmlBody"
+	C:    ]
+	C:}
+	C:
+	S:HTTP/1.1 201 Created
+	S:Location: /translate/options/a1e9
+
+
+###5.3.  Managing a configured instance
+
+
+
+
+
 ###6.  Message processing
 
 ###7.  Schema
 
-####7.1. <a name="6.1">Manifest</a>
+####7.1. <a name="7.1">Manifest</a>
+
+####7.2. <a name="7.2">Configuration registration</a>
 
 ####7.2. Message
 
