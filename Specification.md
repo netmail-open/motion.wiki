@@ -151,7 +151,7 @@ If the message can not be processed then the service should send an appropriate
 HTTP response. If a 300 level response is sent with a URL in the "Location"
 header then the consumer SHOULD retry the request using that URL.
 
-###6..1  Message processing example
+###6.1  Message processing example
 
 	C:POST /translate/options/a1e9 HTTP/1.1
 	C:Content-Type: application/json
