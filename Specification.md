@@ -148,8 +148,8 @@ able to process the message successfully then it MUST send a 200 response, with
 a body containing any fields that it wishes to modify.
 
 If the message can not be processed then the service should send an appropriate
-HTTP response. If a 300 level response is sent with a URL in the "Location"
-header then the consumer SHOULD retry the request using that URL.
+HTTP response. If a 301 or 302 response is received then the consumer MUST NOT
+change the method when sending the request to the new location.
 
 ###6.1  Message processing example
 
