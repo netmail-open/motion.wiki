@@ -130,11 +130,47 @@ created configured instance of that service.
 
 ###5.3.  Managing a configured instance
 
+A configured instance may be used for message processing as soon as it has been
+created, but in most cases the service will wish to provide the ability to
+change options for the configured instance first.
 
-
+A service SHOULD return an HTML page in response to a GET request that displays
+and allows configuration of the configured instance. The mechanisms for how the
+configuration is displayed, saved and stored is the responsibility of the
+service and should not be exposed to the consumer.
 
 
 ###6.  Message processing
+
+A consumer may POST a JSON document to the URI of a configured instance of a
+service to request that the service processes that message. If the service is
+able to process the message successfully then it MUST send a 200 response, with
+a body containing any fields that it wishes to modify.
+
+If the message can not be processed then the service should send an appropriate
+HTTP response. If a 300 level response is sent with a URL in the "Location"
+header then the consumer SHOULD retry the request using that URL.
+
+###6..1  Message processing example
+
+	C:POST /translate/options/a1e9 HTTP/1.1
+	C:Content-Type: application/json
+	C:
+	C:{
+	C:    "subject": "Bonjour!",
+	c:    "body": "j'oblie tout",
+	C:    "htmlBody": "<html><body>j'oblie tout</body></html>"
+	C:}
+	C:
+	S:HTTP/1.1 200 Ok
+	S:Content-Type: application/json
+	S:
+	S:{
+	S:    "subject": "Hello",
+	S:    "body": "I forgot everything",
+	S:    "htmlBody": "<html><body>I forgot everything</body></html>"
+	S:}
+
 
 ###7.  Schema
 
