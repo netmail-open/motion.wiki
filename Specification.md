@@ -151,6 +151,9 @@ If the message can not be processed then the service should send an appropriate
 HTTP response. If a 301 or 302 response is received then the consumer MUST NOT
 change the method when sending the request to the new location.
 
+A consumer of Motion services MUST NOT send any fields that the service did not
+request in the "requires" or "requests" fields of it's manifest.
+
 ###6.1  Message processing example
 
 	C:POST /translate/options/a1e9 HTTP/1.1
