@@ -60,8 +60,8 @@ a name and email address for each recipient:
 
 	"requires": [
 		"body",
-		[ "recipient", "name" ],
-		[ "recipient", "address" ]
+		[ "to", "name" ],
+		[ "to", "address" ]
 	]
 
 ####4.3 requests
@@ -182,9 +182,59 @@ change the method when sending the request to the new location.
 
 ####7.2.1. Base Message
 
+	// TODO This is currently incomplete. Add missing fields
+	// TODO Document each field
+	{
+		"$schema": "http://json-schema.org/draft-04/schema#",
+		"type": "object",
+		"properties": {
+			"from": {
+				"$ref": "#/message/address"
+			},
+			"to":{
+				"type": [ "array", "null" ],
+				"items": {
+					"$ref": "#/message/address"
+				}
+			},
+			"subject": { "type": "string" },
+			"date": { "type": "string", "format": "date-time" },
+			"body": { "type": [ "string", "null" ] },
+			"htmlBody": { "type": [ "string", "null" ] },
+			"attachments": {
+				"type": [ "object", "null" ],
+				"$ref": "#/message/attachment"
+			}
+		}
+	}
+
 ####7.2.2. rfc822 message
+
+	// TODO This is currently incomplete. Add missing fields
+	{
+	    "$schema": "http://json-schema.org/draft-04/schema#",
+	    "type": "object",
+	    "allOf": [
+	        { "$ref": "#/message" },
+	        {
+	            "properties": {
+	                "header": {
+	                    "type": [ "array", "null" ],
+	                    "items": { "$ref": "#/rfc822/header" }
+	                },
+	                "source": {
+	                    "$ref": "#/message/attachment"
+	                }
+	            }
+	        }
+	   ]
+	}
+
 
 ####7.2.3. rfc822 submission
 
+####7.3.  address
+
+####7.4.  attachment
 
 
