@@ -180,7 +180,12 @@ change the method when sending the request to the new location.
 
 ####7.2. Message
 
-####7.2.1. Base Message
+####7.2.1. #/message
+
+The default accepted type for a Motion service is "#/message". This type
+attempts to include all commonly required fields for most types of messages. No
+fields are required, so a subset of this type may be used to match the data
+provided by the message source.
 
 	// TODO This is currently incomplete. Add missing fields
 	// TODO Document each field
@@ -202,15 +207,77 @@ change the method when sending the request to the new location.
 			"body": { "type": [ "string", "null" ] },
 			"htmlBody": { "type": [ "string", "null" ] },
 			"attachments": {
-				"type": [ "object", "null" ],
-				"$ref": "#/message/attachment"
+				"type": [ "array", "null" ],
+				"items": "#/message/attachment"
 			}
 		}
 	}
 
-####7.2.2. rfc822 message
+#####7.2.1.1.  #/message/address
+
+A #/message/address object is used to represent a sender or recipient of a
+message.
+
+	{
+		"$schema": "http://json-schema.org/draft-04/schema#",
+		"type": object",
+		"properties": {
+			"name": {
+				"type": "string"
+			},
+			"email": {
+				"type": "string",
+				"format": "email"
+			},
+			"id": {
+				"type": "string"
+			}
+		}
+	}
+
+#####7.2.1.2.  #/message/attachment
+
+	{
+		"$schema": "http://json-schema.org/draft-04/schema#",
+		"type": object",
+		"properties": {
+			"id": {
+				"type": "string"
+			},
+			"url": {
+				"type": "string",
+				"format": "uri"
+			},
+			"type": {
+				"type": "string"
+			},
+			"name": {
+				"type": "string"
+			},
+			"size": {
+				"type": "integer"
+			},
+			"width": {
+				"type": "integer"
+			},
+			"height": {
+				"type": "integer"
+			},
+			"attachments": {
+				"type": [ "array", "null" ],
+				"items": "#/message/attachment"
+			}
+		}
+	}
+
+
+####7.2.2. #/email
+
+Services that wish to support email specific fields such as headers or the
+source should accept "#/email" rather than "#/message".
 
 	// TODO This is currently incomplete. Add missing fields
+	// TODO Document each field
 	{
 	    "$schema": "http://json-schema.org/draft-04/schema#",
 	    "type": "object",
@@ -220,21 +287,43 @@ change the method when sending the request to the new location.
 	            "properties": {
 	                "header": {
 	                    "type": [ "array", "null" ],
-	                    "items": { "$ref": "#/rfc822/header" }
+	                    "items": { "$ref": "#/email/header" }
 	                },
 	                "source": {
-	                    "$ref": "#/message/attachment"
-	                }
+	                    "$ref": "#/email/attachment"
+	                },
+					"attachments": {
+						"type": [ "object", "null" ],
+						"$ref": "#/email/attachment"
+					}
+
 	            }
 	        }
 	   ]
 	}
 
+#####7.2.2.1.  #/email/header
 
-####7.2.3. rfc822 submission
+#####7.2.2.2.  #/email/attachment
 
-####7.3.  address
+	{
+	    "$schema": "http://json-schema.org/draft-04/schema#",
+	    "type": "object",
+	    "allOf": [
+	        { "$ref": "#/message/attachment" },
+	        {
+	            "properties": {
+	                "header": {
+	                    "type": [ "array", "null" ],
+	                    "items": { "$ref": "#/email/header" }
+					},
+					"offset": {
+						"type": "integer"
+					}
+	            }
+	        }
+	   ]
+	}
 
-####7.4.  attachment
-
+####7.2.3. #/email submission
 
