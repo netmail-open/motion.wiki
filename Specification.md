@@ -179,32 +179,54 @@ request in the "requires" or "requests" fields of it's manifest.
 
 ####7.1. <a name="7.1">#/manifest</a>
 
-	{
-		"$schema": "http://json-schema.org/draft-04/schema#",
-		"type": "object",
-		"properties": {
-			"name": { "type": "string" },
-			"description": { "type": "string" },
-			"requires": {
-				"type": "array",
-				"items": { "type": "string" ]
-			},
-			"requests": {
-				"type": "array",
-				"items": { "type": "string" ]
-			},
-			"modifies": {
-				"type": "array",
-				"items": { "type": "string" ]
-			},
-			"accepts": {
-				"type": [ "array", "null" ],
-				"items": {
-					"type": [ "string", "object" ]
-				}
-			}
-		}
-	}
+    {
+        "$schema": "http://json-schema.org/draft-04/schema#",
+        "type": "object",
+        "properties": {
+            "name": {
+                "type": "string",
+                "description": "Name of the service"
+            },
+            "description": {
+                "type": "string",
+                "description": "Quick description of the service"
+            },
+            "requests": {
+                "type": "array",
+                "description": "Message properties the service uses as input",
+                "items": {
+                    "type": "string"
+                }
+            },
+            "requires": {
+                "type": "array",
+                "description": "Message properties the service NEEDS as input",
+                "items": {
+                    "type": "string"
+                }
+            },
+            "modifies": {
+                "type": "array",
+                "description": "Message properties the service may modify",
+                "items": {
+                    "type": "string"
+                }
+            },
+            "endpoint": {
+                "type": "string",
+                "format": "uri",
+                "description": "URI of the service; message data is POSTed here"
+            }
+        },
+        "required": [
+            "name",
+            "description",
+            "examines",
+            "modifies",
+            "endpoint"
+        ]
+    }
+
 
 ####7.2. <a name="7.2">Configuration registration</a>
 
