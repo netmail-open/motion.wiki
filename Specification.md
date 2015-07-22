@@ -177,7 +177,34 @@ request in the "requires" or "requests" fields of it's manifest.
 
 ###7.  Schema
 
-####7.1. <a name="7.1">Manifest</a>
+####7.1. <a name="7.1">#/manifest</a>
+
+	{
+		"$schema": "http://json-schema.org/draft-04/schema#",
+		"type": "object",
+		"properties": {
+			"name": { "type": "string" },
+			"description": { "type": "string" },
+			"requires": {
+				"type": "array",
+				"items": { "type": "string" ]
+			},
+			"requests": {
+				"type": "array",
+				"items": { "type": "string" ]
+			},
+			"modifies": {
+				"type": "array",
+				"items": { "type": "string" ]
+			},
+			"accepts": {
+				"type": [ "array", "null" ],
+				"items": {
+					"type": [ "string", "object" ]
+				}
+			}
+		}
+	}
 
 ####7.2. <a name="7.2">Configuration registration</a>
 
